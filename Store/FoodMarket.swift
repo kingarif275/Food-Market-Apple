@@ -74,13 +74,15 @@ private struct GuestAccount: View {
                     Brand()
                     Label("Guest", systemImage: "person.crop.circle")
                 }
-                Section("On this iPad or iPhone") {
+                Section {
                     Button { showSaved = true } label: {
                         LabeledContent("Saved", value: String(market.saved.count))
                     }
                     Button { showBasket = true } label: {
                         LabeledContent("Basket", value: ringgit(market.total))
                     }
+                } header: {
+                    Text("On this iPad or iPhone")
                 } footer: {
                     Text("Saved dishes and your basket stay on this device. Sign-in and checkout are unavailable in this preview.")
                 }
