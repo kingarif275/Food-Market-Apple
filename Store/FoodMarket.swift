@@ -119,10 +119,11 @@ struct Catalog: View {
     }
 
     var body: some View {
-        NavigationStack {
+        Group {
             GeometryReader { geometry in
                 let width = min(geometry.size.width, 1180)
-                let split = width >= 700 && cardWidth < 200 && !savedOnly && channel == "Discover" && region == "All regions" && query.isEmpty && category == "All" && method == "Any"
+                let browsing = !savedOnly && channel == "Discover" && region == "All regions" && query.isEmpty && category == "All" && method == "Any"
+                let split = browsing && width >= 700 && cardWidth < 200
                 let columns = max(1, min(3, Int(((split ? (width - 60) / 2 : width - 32) + 10) / (cardWidth * 0.70))))
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
@@ -154,7 +155,7 @@ struct Catalog: View {
                         }.padding(.horizontal, 16).padding(.vertical, 4)
                             .background(Color.marketBlue.opacity(0.06), in: Capsule())
 
-                        if width >= 1000 && !savedOnly && query.isEmpty, let feature = results.first {
+                        if width >= 1000 && browsing, let feature = results.first {
                             Button { selected = feature } label: {
                                 Feature(item: feature, pantry: channel == "Market", wide: width > 700)
                             }.buttonStyle(.plain)
@@ -180,8 +181,8 @@ struct Catalog: View {
                             Button("Reset filters") {
                                 query = ""; category = "All"; method = "Any"; channel = "Discover"; region = "All regions"
                             }
-                        } else if savedOnly {
-                            shelf("Saved", items: results, columns: columns)
+                        } else if !browsing {
+                            matchesList
                         } else {
                             let snacks = results.filter { $0.channel == "Market" }
                             let meals = results.filter { $0.channel == "Food" }
@@ -195,11 +196,15 @@ struct Catalog: View {
                                 }
                             }
                         }
-                    }.padding(16).frame(width: width).frame(maxWidth: .infinity)
-                }.scrollDismissesKeyboard(.interactively)
+                    }.padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 20)
+                        .frame(width: width).frame(maxWidth: .infinity, alignment: .top)
+
+                }
+                .defaultScrollAnchor(.top, for: .alignment)
+                .scrollBounceBehavior(.basedOnSize, axes: .vertical)
+                .scrollDismissesKeyboard(.interactively)
             }
             .onChange(of: channel) { category = "All" }
-            .toolbar(.hidden, for: .navigationBar)
             .inspector(isPresented: Binding(
                 get: { selected != nil },
                 set: { if !$0 { selected = nil } }
@@ -216,6 +221,27 @@ struct Catalog: View {
 }
 
 private extension Catalog {
+    var matchesList: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            AdaptiveRow {
+                Text(savedOnly ? "Saved" : (category == "All" ? "Results" : category))
+                    .font(.title2.bold())
+                Text(String(results.count)).font(.subheadline.bold()).foregroundStyle(.secondary)
+                Spacer()
+                if !query.isEmpty || category != "All" || method != "Any" || region != "All regions" || channel != "Discover" {
+                    Button("Reset filters") {
+                        query = ""; category = "All"; method = "Any"
+                        channel = "Discover"; region = "All regions"
+                    }.font(.subheadline.bold())
+                }
+            }
+            ForEach(results) { item in
+                ResultRow(item: item) { selected = item }
+                Divider()
+            }
+        }
+    }
+
     var filters: some View {
         Menu {
             if !savedOnly {
@@ -257,6 +283,63 @@ private extension Catalog {
     }
 }
 
+private struct ResultRow: View {
+    let item: Product
+    let open: () -> Void
+    @Environment(Market.self) private var market
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .center, spacing: 16))
+        layout {
+            Button(action: open) {
+                item.photo.resizable().scaledToFill()
+                    .frame(width: 124, height: 124).clipShape(.rect(cornerRadius: 18))
+            }.buttonStyle(.plain).accessibilityLabel(item.name)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 16) {
+                    info.frame(minWidth: 220)
+                    actions
+                }
+                VStack(alignment: .leading, spacing: 10) {
+                    info
+                    actions
+                }
+            }
+        }
+    }
+
+    private var info: some View {
+        Button(action: open) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(item.name).font(.headline)
+                Text("\(item.seller.name) · \(item.seller.area)").font(.subheadline).foregroundStyle(.secondary)
+                Text(ringgit(item.price)).font(.headline).foregroundStyle(Color.marketBlue)
+                Text(item.time).font(.caption).foregroundStyle(.secondary)
+            }.multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }.buttonStyle(.plain)
+    }
+
+    private var actions: some View {
+        let saved = market.saved.contains(item.id)
+        return HStack(spacing: 12) {
+            Button { market.toggle(item) } label: {
+                Image(systemName: saved ? "heart.fill" : "heart")
+                    .foregroundStyle(saved ? Color.red : Color.marketBlue)
+                    .frame(width: 44, height: 44).marketGlass()
+            }.accessibilityLabel(saved ? "Unsave \(item.name)" : "Save \(item.name)")
+            Button { market.change(item, by: 1) } label: {
+                Image(systemName: "plus").foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
+                    .background(Color.marketBlue, in: Circle()).marketGlass(prominent: true)
+            }.disabled(market.quantity(item) >= 99)
+                .accessibilityLabel("Add \(item.name) to basket")
+        }.buttonStyle(.plain)
+    }
+}
+
 private struct ShopShelf: View {
     let items: [Product]
     let columns: Int
@@ -265,28 +348,32 @@ private struct ShopShelf: View {
 
     var body: some View {
         if let first = items.first {
-            VStack(alignment: .leading, spacing: 10) {
-                Button { withAnimation { expanded.toggle() } } label: {
-                    HStack(spacing: 12) {
-                        first.photo.resizable().scaledToFill().frame(width: 58, height: 58)
-                            .clipShape(.rect(cornerRadius: 16))
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(first.seller.name).font(.headline)
-                            Text("\(first.seller.kind) · \(first.seller.area), \(first.seller.region)")
-                                .font(.caption).foregroundStyle(.secondary)
-                        }
-                        Spacer(minLength: 0)
-                        Image(systemName: expanded ? "chevron.up" : "chevron.down").font(.caption.bold())
-                    }.multilineTextAlignment(.leading).contentShape(Rectangle())
-                }.buttonStyle(.plain)
-                if expanded {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 0), spacing: 10, alignment: .top), count: columns), spacing: 16) {
-                        ForEach(items) { item in
-                            FoodTile(item: item) { select(item) }
+            if items.count == 1 {
+                ResultRow(item: first) { select(first) }
+            } else {
+                VStack(alignment: .leading, spacing: 10) {
+                    Button { withAnimation { expanded.toggle() } } label: {
+                        HStack(spacing: 12) {
+                            first.photo.resizable().scaledToFill().frame(width: 58, height: 58)
+                                .clipShape(.rect(cornerRadius: 16))
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(first.seller.name).font(.headline)
+                                Text("\(first.seller.kind) · \(first.seller.area), \(first.seller.region)")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 0)
+                            Image(systemName: expanded ? "chevron.up" : "chevron.down").font(.caption.bold())
+                        }.multilineTextAlignment(.leading).contentShape(Rectangle())
+                    }.buttonStyle(.plain)
+                    if expanded {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 0), spacing: 10, alignment: .top), count: columns), spacing: 16) {
+                            ForEach(items) { item in
+                                FoodTile(item: item) { select(item) }
+                            }
                         }
                     }
-                }
-            }.padding(.vertical, 4)
+                }.padding(.vertical, 4)
+            }
         }
     }
 }
