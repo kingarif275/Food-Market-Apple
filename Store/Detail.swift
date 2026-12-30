@@ -41,8 +41,11 @@ struct Detail: View {
                             market.change(item, by: amount)
                             dismiss()
                         } label: {
-                            Text("Add to basket · \(ringgit(item.price * amount))").frame(maxWidth: .infinity)
-                        }.buttonStyle(.glassProminent).controlSize(.large)
+                            Text("Add to basket · \(ringgit(item.price * amount))")
+                                .bold().foregroundStyle(.white).frame(maxWidth: .infinity)
+                                .padding(.vertical, 14).background(Color.marketBlue, in: Capsule())
+                                .marketGlass(prominent: true)
+                        }.buttonStyle(.plain)
                     } else {
                         Text("Maximum quantity in basket")
                     }
