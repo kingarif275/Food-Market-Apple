@@ -3,7 +3,7 @@ import SwiftUI
 struct Detail: View {
     let item: Product
     @Environment(Market.self) private var market
-    @Environment(\.dismiss) private var dismiss
+    let dismiss: () -> Void
     @State private var amount = 1
 
     var body: some View {
@@ -21,7 +21,7 @@ struct Detail: View {
                     Text(item.seller.name).font(.title3.bold())
                     Text("\(item.seller.area), \(item.seller.region)").foregroundStyle(.secondary)
                     Text(item.seller.description)
-                }.padding()
+                }.padding().frame(maxWidth: 680)
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
@@ -47,6 +47,9 @@ struct Detail: View {
                         Text("Maximum quantity in basket")
                     }
                 }.padding().background(.bar)
+                .onChange(of: market.quantity(item)) {
+                    amount = min(amount, max(1, 99 - market.quantity(item)))
+                }
             }
         }
     }
@@ -61,7 +64,7 @@ struct Basket: View {
                 ForEach(Set(market.basket.map { $0.seller.name }).sorted(), id: \.self) { shop in
                     Section(shop) {
                         ForEach(market.basket.filter { $0.seller.name == shop }) { item in
-                            HStack {
+                            AdaptiveRow {
                                 item.photo.resizable().scaledToFit().frame(width: 76)
                                     .clipShape(.rect(cornerRadius: 10))
                                 VStack(alignment: .leading) {
@@ -88,6 +91,7 @@ struct Basket: View {
                     }
                 }
             }
+            .contentMargins(.horizontal, 16, for: .scrollContent)
             .navigationTitle("Your basket")
             .overlay {
                 if market.count == 0 {
