@@ -1,0 +1,224 @@
+[
+  {
+    "id": "nasi",
+    "name": "Nasi Lemak Ayam Berempah",
+    "channel": "Food",
+    "category": "Meals",
+    "portion": "1 serving",
+    "time": "25–40 min",
+    "image": "nasi",
+    "description": "Coconut rice with spiced fried chicken, sambal, cucumber, egg and crispy anchovies.",
+    "allergens": "Egg, fish, peanuts",
+    "price": 1490,
+    "methods": [
+      "Pickup",
+      "Local delivery"
+    ],
+    "keywords": [
+      "Malaysian food",
+      "Malay",
+      "coconut rice",
+      "breakfast"
+    ],
+    "seller": {
+      "name": "Dapur Nenek",
+      "area": "Kampung Baru",
+      "region": "Kuala Lumpur",
+      "kind": "Home kitchen",
+      "description": "Nasi lemak and savoury snacks from a neighbourhood kitchen."
+    }
+  },
+  {
+    "id": "kuih",
+    "name": "Assorted Kuih Box",
+    "channel": "Food",
+    "category": "Kuih & sweets",
+    "portion": "8 pieces",
+    "time": "30–45 min",
+    "image": "kuih",
+    "description": "A sharing box of pandan kuih, colourful kuih lapis and coconut-coated onde-onde.",
+    "allergens": "Coconut",
+    "price": 1800,
+    "methods": [
+      "Pickup",
+      "Local delivery"
+    ],
+    "keywords": [
+      "Malaysian food",
+      "dessert",
+      "kuih lapis",
+      "onde-onde"
+    ],
+    "seller": {
+      "name": "Kuih & Co.",
+      "area": "Bangsar",
+      "region": "Kuala Lumpur",
+      "kind": "Kuih maker",
+      "description": "Small batches of traditional kuih, made for sharing."
+    }
+  },
+  {
+    "id": "noodles",
+    "name": "Char Kway Teow",
+    "channel": "Food",
+    "category": "Meals",
+    "portion": "1 serving",
+    "time": "20–35 min",
+    "image": "noodles",
+    "description": "Wok-fried flat rice noodles with prawns, chives and crunchy bean sprouts.",
+    "allergens": "Crustaceans, egg, soy",
+    "price": 1350,
+    "methods": [
+      "Pickup",
+      "Local delivery"
+    ],
+    "keywords": [
+      "Malaysian food",
+      "noodles",
+      "char kuey teow"
+    ],
+    "seller": {
+      "name": "The Wok Corner",
+      "area": "Petaling Jaya",
+      "region": "Selangor",
+      "kind": "Restaurant",
+      "description": "Wok-fried favourites with big, smoky flavour."
+    }
+  },
+  {
+    "id": "puffs",
+    "name": "Karipap Kentang",
+    "channel": "Food",
+    "category": "Fresh snacks",
+    "portion": "6 pieces",
+    "time": "25–40 min",
+    "image": "puffs",
+    "description": "Flaky golden curry puffs filled with gently spiced potatoes.",
+    "allergens": "Wheat",
+    "price": 900,
+    "methods": [
+      "Pickup"
+    ],
+    "keywords": [],
+    "seller": {
+      "name": "Dapur Nenek",
+      "area": "Kampung Baru",
+      "region": "Kuala Lumpur",
+      "kind": "Home kitchen",
+      "description": "Nasi lemak and savoury snacks from a neighbourhood kitchen."
+    }
+  },
+  {
+    "id": "keropok",
+    "name": "Keropok Ikan Rangup",
+    "channel": "Market",
+    "category": "Packaged snacks",
+    "portion": "150 g",
+    "time": "Shelf-stable",
+    "image": "keropok",
+    "description": "Thin, crisp fish crackers for sharing or serving with sambal.",
+    "allergens": "Fish",
+    "price": 850,
+    "methods": [
+      "Pickup",
+      "Parcel shipping"
+    ],
+    "keywords": [
+      "fish crackers",
+      "kerupuk",
+      "Malaysian food"
+    ],
+    "seller": {
+      "name": "Pasar Siti Pantry",
+      "area": "Kota Bharu",
+      "region": "Kelantan",
+      "kind": "Snack maker",
+      "description": "Packaged keropok and kerepek inspired by the market stalls of Kota Bharu."
+    }
+  },
+  {
+    "id": "cassava",
+    "name": "Kerepek Ubi Pedas",
+    "channel": "Market",
+    "category": "Packaged snacks",
+    "portion": "180 g",
+    "time": "Shelf-stable",
+    "image": "cassava",
+    "description": "Thin cassava chips tossed with a spicy chilli seasoning.",
+    "allergens": "Ask the maker about cross-contact",
+    "price": 1050,
+    "methods": [
+      "Pickup",
+      "Parcel shipping"
+    ],
+    "keywords": [
+      "cassava chips",
+      "tapioca",
+      "Malaysian food"
+    ],
+    "seller": {
+      "name": "Pasar Siti Pantry",
+      "area": "Kota Bharu",
+      "region": "Kelantan",
+      "kind": "Snack maker",
+      "description": "Packaged keropok and kerepek inspired by the market stalls of Kota Bharu."
+    }
+  },
+  {
+    "id": "potato",
+    "name": "Kerepek Kentang Rangup",
+    "channel": "Market",
+    "category": "Packaged snacks",
+    "portion": "120 g",
+    "time": "Shelf-stable",
+    "image": "potato",
+    "description": "Crisp shoestring potato sticks with a light savoury seasoning.",
+    "allergens": "Ask the maker about cross-contact",
+    "price": 750,
+    "methods": [
+      "Pickup",
+      "Parcel shipping"
+    ],
+    "keywords": [
+      "potato chips",
+      "crisps",
+      "Malaysian food"
+    ],
+    "seller": {
+      "name": "Pasar Siti Pantry",
+      "area": "Kota Bharu",
+      "region": "Kelantan",
+      "kind": "Snack maker",
+      "description": "Packaged keropok and kerepek inspired by the market stalls of Kota Bharu."
+    }
+  },
+  {
+    "id": "kerabu",
+    "name": "Nasi Kerabu Ayam Bakar",
+    "channel": "Food",
+    "category": "Meals",
+    "portion": "1 serving",
+    "time": "30–45 min",
+    "image": "kerabu",
+    "description": "Blue rice with grilled chicken, shredded herbs, sambal and salted egg.",
+    "allergens": "Egg, fish",
+    "price": 1650,
+    "methods": [
+      "Pickup",
+      "Local delivery"
+    ],
+    "keywords": [
+      "Kelantanese",
+      "Malaysian food",
+      "Malay",
+      "blue rice"
+    ],
+    "seller": {
+      "name": "Dapur Kerabu",
+      "area": "Kota Bharu",
+      "region": "Kelantan",
+      "kind": "Home kitchen",
+      "description": "Kelantanese rice dishes with fresh herbs and sambal."
+    }
+  }
+]
